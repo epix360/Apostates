@@ -1,67 +1,97 @@
 <!DOCTYPE html>
-<html lang="en" ng-app="apostApp">
-<head>
-<meta charset='utf-8'>
-<meta http-equiv='X-UA-Compatible' content='IE=edge'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
-<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-<title>What of the Apostates? | Fanaticism kills</title>
-<!-- Bootstrap -->
-<link href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css' rel='stylesheet'>
-<!-- Font Awesome Glyphicons -->
-<link rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css'>
-<link href="https://fonts.googleapis.com/css?family=Amiri|Cinzel|GFS+Neohellenic|Open+Sans+Condensed:300|Tinos" rel="stylesheet"> 
-<link rel='stylesheet' href="css/style.css">
-<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-<!--[if lt IE 9]>
-<script src='https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js'></script>
-<script src='https://oss.maxcdn.com/respond/1.4.2/respond.min.js'></script>
-<![endif]-->
-</head>
-<div class="wrapper">
-<body ng-controller="mainController">
-<div class='container'>
-    <div class="row">
-    <div class="col-xs-12 ap-header text-center">
-		<h1>What of the apostates?</h1>
-<!--
-        <h1>𐐊𐐑𐐂𐐝𐐓𐐁𐐓</h1>
-        <sub>(APOSTATE)</sub>
--->
-    </div>
-    <div class="container">
-        <div class="row">
-    <nav id="nav-main" class="clearfix">
-                <ul class="list-unstyled list-inline clearfix">
-                    <li><a href="#">The Teachings</a></li>
-                    <span>|</span>
-                    <li><a href="#dissenters">The Dissenters</a></li>
-                    <span>|</span>
-                    <li><a href="#killed">The Killed</a></li>
-                    </ul>
-            </nav>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What of the Apostates? | Fanaticism kills</title>
+    <meta
+      name="description"
+      content="An interactive historical archive examining religious teachings on apostasy, notable dissenters, and individuals killed for heresy, atheism, and dissent across two millennia."
+    />
+    <meta property="og:title" content="What of the Apostates? | Fanaticism kills" />
+    <meta
+      property="og:description"
+      content="Teachings, dissenters, and a memorial to those killed for apostasy, heresy, atheism, and dissent."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231d1b18'/%3E%3Crect x='4' y='4' width='56' height='56' rx='5' fill='none' stroke='%239c7a3c' stroke-width='2'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f4efe6'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=GFS+Neohellenic:wght@400;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&family=Tinos:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app-main">Skip to main content</a>
+
+    <div class="site-shell">
+      <header class="masthead">
+        <div class="container">
+          <div class="masthead-frame">
+            <p class="masthead-kicker">An Archival Essay on Conscience &amp; Orthodoxy</p>
+            <h1 class="masthead-title">
+              <a href="#teachings" data-route="teachings">What of the Apostates?</a>
+            </h1>
+            <p class="masthead-subtitle">Fanaticism kills.</p>
+          </div>
+
+          <nav id="nav-main" class="primary-nav" aria-label="Primary sections">
+            <ul class="nav-list">
+              <li>
+                <a
+                  id="nav-teachings"
+                  href="#teachings"
+                  class="nav-link"
+                  data-route="teachings"
+                >
+                  The Teachings
+                </a>
+              </li>
+              <li>
+                <a
+                  id="nav-dissenters"
+                  href="#dissenters"
+                  class="nav-link"
+                  data-route="dissenters"
+                >
+                  The Dissenters
+                </a>
+              </li>
+              <li>
+                <a
+                  id="nav-killed"
+                  href="#killed"
+                  class="nav-link"
+                  data-route="killed"
+                >
+                  The Killed
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
+      </header>
+
+      <main id="app-main" class="site-main" tabindex="-1"></main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p class="footer-brand">Common Dissent &copy; 2017&ndash;<span id="footer-year">2026</span></p>
+          <p class="footer-note">
+            Historical citations &amp; biographical records preserved for educational inquiry.
+          </p>
+        </div>
+      </footer>
     </div>
-    </div>
-</div>
-<div id="main">
-    <div ng-view></div>
-</div>
-</div>
 
-<footer class="text-center">
-   Common Dissent &copy; 2017
-</footer>
+    <dialog id="killed-dialog" class="memorial-dialog" aria-labelledby="dialog-person-name"></dialog>
 
-
-<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-<script src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js'></script>
-<script src="js/app.js"></script>
-<!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js'></script>
-<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular.min.js"></script>
-  <script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular-route.js"></script>
-<script src="js/routes.js"></script>
-</body>
+    <script type="module" src="./src/main.js"></script>
+  </body>
 </html>

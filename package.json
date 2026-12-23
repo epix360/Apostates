@@ -1,0 +1,15 @@
+{
+  "name": "apostates",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "What of the Apostates? — An interactive editorial archive on apostasy, heresy, and dissent.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
