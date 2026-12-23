@@ -59,18 +59,18 @@ export const teachings = [
     author: 'Deuteronomy 13',
     tradition: 'Hebrew Bible / Old Testament',
     year: 'c. 7th Century BCE',
-    scriptLabel: 'Hebrew',
+    scriptLabel: 'Hebrew (Masoretic)',
     scriptClass: 'script-hebrew',
     dir: 'rtl',
     portrait: 'images/teachings/moses.webp',
     portraitAlt: 'Classical depiction of Moses with the tablets',
     originalText:
-      'אם אחיך ... [נניח,] נלך לשרת אלים אחרים ... אתה אבן אבן לו אבנים, שהוא מת.',
+      'כִּי יְסִיתְךָ אָחִיךָ בֶן־אִמֶּךָ ... לֵאמֹר נֵלְכָה וְנַעַבְדָה אֱלֹהִים אֲחֵרִים ... וּסְקַלְתּוֹ בָאֲבָנִים וָמֵת.',
     englishText:
-      'If thy brother … [saith,] Let us go and serve other gods … thou shalt stone him with stones, that he die.',
-    citation: 'Deuteronomy 13:6–10 (King James Version)',
+      'If thy brother, the son of thy mother … [saith,] Let us go and serve other gods … thou shalt stone him with stones, that he die.',
+    citation: 'Deuteronomy 13:7–11 (Masoretic Hebrew; 13:6–10 in English numbering)',
     context:
-      'One of the earliest surviving legal codes prescribing capital punishment for religious apostasy and enticement to worship other deities, explicitly commanding that loyalty to doctrine override even immediate family ties.',
+      'One of the earliest surviving legal codes prescribing capital punishment for religious apostasy and enticement to worship other deities, explicitly commanding that loyalty to doctrine override even immediate family ties. Updated to the Leningrad Codex Masoretic text.',
     sourceUrl: 'https://en.wikipedia.org/wiki/Deuteronomy_13',
   },
   {
@@ -84,10 +84,11 @@ export const teachings = [
     portrait: 'images/teachings/aquinas.webp',
     portraitAlt: 'Portrait of Saint Thomas Aquinas',
     originalText:
-      'Sed haeretici, ut primum cum de haeresi convincuntur, [ut] non solum excommunicari, sed et posuit usque ad mortem.',
+      'Haeretici, statim cum de haeresi convincuntur, possent non solum excommunicari, sed et iuste occidi.',
     englishText:
-      'Heretics, as soon as they are convicted of heresy, [should] be not only excommunicated but even put to death.',
-    citation: 'Summa Theologiae, Secunda Secundae, Question 11, Article 3 (“Whether heretics ought to be tolerated”)',
+      'Heretics, as soon as they are convicted of heresy, may be not only excommunicated, but also justly put to death.',
+    citation:
+      'Summa Theologiae, Secunda Secundae, Question 11, Article 3 ("Whether heretics ought to be tolerated")',
     context:
       'Arguing that corrupting the faith was graver than counterfeiting currency, Aquinas supplied the towering scholastic rationale cited by inquisitorial and secular courts across Europe for centuries.',
     sourceUrl: 'https://www.newadvent.org/summa/3011.htm',
@@ -113,5 +114,43 @@ export const teachings = [
     context:
       'Defining the “Enemy” condition for critics and defectors (“Suppressive Persons”), Hubbard’s directive codified aggressive retaliation. Although the term “Fair Game” was formally retired from ethics orders in 1968 for PR reasons, Hubbard clarified the underlying policy toward critics remained intact.',
     sourceUrl: 'https://en.wikipedia.org/wiki/Fair_game_(Scientology)',
+  },
+  {
+    id: 'bukhari-6922',
+    author: 'Sahih al-Bukhari 6922',
+    tradition: 'Classical Sunni Hadith',
+    year: '9th Century CE (compiled)',
+    scriptLabel: 'Arabic',
+    scriptClass: 'script-arabic',
+    dir: 'rtl',
+    portrait: 'images/teachings/bukhari.webp',
+    portraitAlt: 'Calligraphic representation of classical Islamic hadith',
+    originalText: 'مَنْ بَدَّلَ دِينَهُ فَاقْتُلُوهُ',
+    englishText: 'Whoever changed his Islamic religion, then kill him.',
+    citation:
+      'Sahih al-Bukhari, Book 88 (Apostates), Hadith 5 / Book 6922, narrated by Ikrima',
+    context:
+      "In this canonical hadith, Caliph Ali burns a group of atheists (zanadiqa), prompting Ibn Abbas to respond that while burning is forbidden as God's punishment, apostates should still be executed under the Prophet's command quoted above. It became the primary textual basis for classical apostasy laws across Sunni jurisprudence.",
+    sourceUrl: 'https://sunnah.com/bukhari:6922',
+  },
+  {
+    id: 'ad-extirpanda',
+    author: 'Pope Innocent IV (Ad extirpanda)',
+    tradition: 'Medieval Catholic Inquisition',
+    year: '1252',
+    scriptLabel: 'Latin',
+    scriptClass: 'script-latin',
+    dir: 'ltr',
+    portrait: 'images/teachings/innocent-iv.webp',
+    portraitAlt: 'Portrait of Pope Innocent IV',
+    originalText:
+      'Teneatur praeterea Potestas, seu Rector omnes haereticos, quos captos habuerit, cogere citra membri diminutionem et mortis periculum.',
+    englishText:
+      'The head of state or ruler is bound to compel all captured heretics, short of loss of limb or peril of death [to confess and name accomplices].',
+    citation:
+      'Papal bull Ad extirpanda ("To eradicate"), Law 25, promulgated May 15, 1252',
+    context:
+      "Issued in the wake of the murder of Lombardy's papal inquisitor Peter of Verona by Cathar sympathizers, Ad extirpanda formally authorized secular authorities to use judicial torture during Inquisition interrogations, with nominal limits against causing death or permanent maiming.",
+    sourceUrl: 'https://en.wikipedia.org/wiki/Ad_extirpanda',
   },
 ];

@@ -1,5 +1,10 @@
 import { killed } from '../data/killed.js';
-import { assetUrl, escapeHtml } from '../utils/html.js';
+import {
+  assetUrl,
+  attachPortraitFallbacks,
+  escapeHtml,
+  formatYear,
+} from '../utils/html.js';
 
 const ERAS = [
   'All',
@@ -32,6 +37,7 @@ function renderDialogPerson(index) {
         <img
           src="${assetUrl(person.portrait)}"
           alt="Portrait of ${escapeHtml(person.name)}"
+          data-fallback-name="${escapeHtml(person.name)}"
         />
       </div>
       <div class="dialog-content">
@@ -109,6 +115,8 @@ function renderDialogPerson(index) {
     </div>
   `;
 
+  attachPortraitFallbacks(dialog);
+
   dialog.querySelector('#dialog-close-btn')?.addEventListener('click', () => {
     dialog.close();
   });
@@ -177,7 +185,7 @@ export function renderKilledView(container, initialSlug) {
         <div class="section-intro-copy">
           <h2 id="killed-heading" class="section-heading">Killed</h2>
           <p class="section-lead">
-            For apostasy, heresy, atheism, and dissent — twenty-three recorded lives spanning 135 CE to 2015. Select any portrait to inspect the historical record.
+            For apostasy, heresy, atheism, and dissent — forty recorded lives spanning 399 BCE to 2017. Select any portrait to inspect the historical record.
           </p>
         </div>
       </div>
@@ -238,7 +246,7 @@ export function renderKilledView(container, initialSlug) {
         person.alternateName || '',
         person.location,
         person.charge,
-        String(person.deathYear),
+        formatYear(person.deathYear),
       ]
         .join(' ')
         .toLowerCase();
@@ -286,9 +294,10 @@ export function renderKilledView(container, initialSlug) {
             <img
               src="${assetUrl(person.portrait)}"
               alt="${escapeHtml(person.name)}"
+              data-fallback-name="${escapeHtml(person.name)}"
               loading="lazy"
             />
-            <span class="killed-year-badge">${escapeHtml(String(person.deathYear))}</span>
+            <span class="killed-year-badge">${escapeHtml(formatYear(person.deathYear))}</span>
           </div>
           <div class="killed-card-body">
             <h3 class="killed-card-name">${escapeHtml(person.name)}</h3>
@@ -298,6 +307,8 @@ export function renderKilledView(container, initialSlug) {
       `
       )
       .join('');
+
+    attachPortraitFallbacks(gridEl);
 
     gridEl.querySelectorAll('.killed-card').forEach((card) => {
       card.addEventListener('click', () => {

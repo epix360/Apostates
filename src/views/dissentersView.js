@@ -1,5 +1,5 @@
 import { definitions, dissenters } from '../data/dissenters.js';
-import { assetUrl, escapeHtml } from '../utils/html.js';
+import { assetUrl, attachPortraitFallbacks, escapeHtml } from '../utils/html.js';
 
 function renderDefinitionsHtml() {
   return `
@@ -12,6 +12,7 @@ function renderDefinitionsHtml() {
               <img
                 src="${assetUrl(def.image)}"
                 alt="${escapeHtml(def.imageAlt)}"
+                data-fallback-name="${escapeHtml(def.term)}"
                 loading="lazy"
               />
             </figure>
@@ -43,6 +44,7 @@ function renderDissenterProfileHtml(person, index) {
           <img
             src="${assetUrl(person.portrait)}"
             alt="Portrait of ${escapeHtml(person.name)}"
+            data-fallback-name="${escapeHtml(person.name)}"
           />
         </figure>
         <div>
@@ -105,6 +107,7 @@ export function renderDissentersView(container, slug) {
             class="dissenter-nav-avatar"
             src="${assetUrl(person.thumb)}"
             alt=""
+            data-fallback-name="${escapeHtml(person.name)}"
             width="42"
             height="42"
             loading="lazy"
@@ -125,7 +128,7 @@ export function renderDissentersView(container, slug) {
         <div class="section-intro-copy">
           <h2 id="dissenters-heading" class="section-heading">The Dissenters</h2>
           <p class="section-lead">
-            Definitions of religious dissent alongside profiles of seven figures—from antiquity to the modern era—who broke openly with the doctrines or institutions they once served.
+            Definitions of religious dissent alongside profiles of ten figures—from antiquity to the modern era—who broke openly with the doctrines or institutions they once served.
           </p>
         </div>
       </div>
@@ -158,4 +161,6 @@ export function renderDissentersView(container, slug) {
       </div>
     </section>
   `;
+
+  attachPortraitFallbacks(container);
 }

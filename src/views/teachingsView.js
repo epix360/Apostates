@@ -1,5 +1,5 @@
 import { teachings } from '../data/teachings.js';
-import { assetUrl, escapeHtml } from '../utils/html.js';
+import { assetUrl, attachPortraitFallbacks, escapeHtml } from '../utils/html.js';
 
 export function renderTeachingsView(container) {
   let allTranslated = false;
@@ -29,6 +29,7 @@ export function renderTeachingsView(container) {
             <img
               src="${assetUrl(item.portrait)}"
               alt="${escapeHtml(item.portraitAlt)}"
+              data-fallback-name="${escapeHtml(item.author)}"
               width="140"
               height="140"
               loading="lazy"
@@ -115,6 +116,8 @@ export function renderTeachingsView(container) {
       </div>
     </section>
   `;
+
+  attachPortraitFallbacks(container);
 
   const cards = Array.from(container.querySelectorAll('.teaching-card'));
   const toggleAllBtn = container.querySelector('#toggle-all-translations');
